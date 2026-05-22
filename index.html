@@ -1,0 +1,320 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.container { padding: 1.5rem 0; max-width: 680px; }
+.header h2 { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.header p { font-size: 13px; color: var(--color-text-secondary); }
+.progress-bar-wrap { background: var(--color-background-secondary); border-radius: 99px; height: 6px; margin: 12px 0 4px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: #534AB7; border-radius: 99px; transition: width 0.4s; }
+.progress-label { font-size: 12px; color: var(--color-text-tertiary); }
+.sentence-box { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+.sentence-text { font-size: 15px; line-height: 1.8; color: var(--color-text-primary); margin-bottom: 1rem; }
+.word-highlight { background: #EEEDFE; color: #3C3489; border-radius: 3px; padding: 1px 4px; cursor: pointer; font-weight: 500; }
+.word-highlight:hover { background: #CECBF6; }
+.label { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.section { margin-top: 1rem; padding-top: 1rem; border-top: 0.5px solid var(--color-border-tertiary); }
+.structure-tag { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 99px; margin: 3px 3px 3px 0; background: #E1F5EE; color: #085041; }
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+.vocab-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; border: 0.5px solid var(--color-border-tertiary); cursor: pointer; transition: border-color 0.15s; }
+.vocab-card:hover { border-color: var(--color-border-secondary); }
+.vocab-card .word { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+.vocab-card .phonetic { font-size: 12px; color: #534AB7; margin: 2px 0; font-family: var(--font-mono); }
+.vocab-card .pos { font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 4px; }
+.vocab-card .meaning { font-size: 12px; color: var(--color-text-secondary); line-height: 1.4; }
+.vocab-card .meaning.hidden { color: transparent; background: var(--color-background-tertiary); border-radius: 3px; user-select: none; }
+.note-area { width: 100%; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px; font-size: 13px; font-family: var(--font-sans); color: var(--color-text-primary); background: var(--color-background-primary); resize: vertical; min-height: 72px; margin-top: 8px; }
+.note-area:focus { outline: none; border-color: var(--color-border-secondary); }
+.actions { display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap; align-items: center; }
+.btn { border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); font-size: 13px; padding: 7px 14px; border-radius: var(--border-radius-md); cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.btn:hover { background: var(--color-background-secondary); }
+.btn.primary { background: #534AB7; color: #EEEDFE; border-color: #534AB7; }
+.btn.primary:hover { background: #3C3489; }
+.btn.success { background: #0F6E56; color: #E1F5EE; border-color: #0F6E56; }
+.btn.success:hover { background: #085041; }
+.status-badge { font-size: 12px; padding: 4px 10px; border-radius: 99px; margin-left: auto; }
+.status-badge.new { background: #FAEEDA; color: #633806; }
+.status-badge.learning { background: #EEEDFE; color: #3C3489; }
+.status-badge.done { background: #E1F5EE; color: #085041; }
+.nav-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.nav-dots { display: flex; gap: 5px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-background-tertiary); cursor: pointer; border: 0.5px solid var(--color-border-tertiary); }
+.dot.done { background: #1D9E75; border-color: #1D9E75; }
+.dot.active { background: #534AB7; border-color: #534AB7; }
+.dot.learning { background: #FAC775; border-color: #BA7517; }
+.input-area { margin-bottom: 1.5rem; }
+.input-area textarea { width: 100%; min-height: 90px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 12px; font-size: 14px; font-family: var(--font-sans); color: var(--color-text-primary); background: var(--color-background-primary); resize: vertical; }
+.input-area textarea:focus { outline: none; border-color: #534AB7; }
+.analysis-output { display: none; }
+.analysis-output.visible { display: block; }
+.tab-bar { display: flex; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 1rem; }
+.tab { font-size: 13px; padding: 8px 14px; color: var(--color-text-secondary); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -0.5px; }
+.tab.active { color: #534AB7; border-bottom-color: #534AB7; font-weight: 500; }
+.view { display: none; }
+.view.active { display: block; }
+.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
+.summary-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; text-align: center; }
+.summary-card .num { font-size: 24px; font-weight: 500; color: var(--color-text-primary); }
+.summary-card .lbl { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.sentence-list-item { padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.sentence-list-item:hover .sl-text { color: #534AB7; }
+.sl-num { font-size: 12px; color: var(--color-text-tertiary); min-width: 22px; padding-top: 1px; }
+.sl-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; flex: 1; }
+.sl-badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+</style>
+
+<div class="container">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">IELTS daily sentence analyzer</h2>
+
+  <div class="tab-bar">
+    <div class="tab active" onclick="switchTab('analyze')"><i class="ti ti-file-text" aria-hidden="true"></i> Today</div>
+    <div class="tab" onclick="switchTab('review')"><i class="ti ti-cards" aria-hidden="true"></i> Vocabulary</div>
+    <div class="tab" onclick="switchTab('summary')"><i class="ti ti-chart-bar" aria-hidden="true"></i> Progress</div>
+  </div>
+
+  <div id="view-analyze" class="view active">
+    <div class="header" style="margin-bottom:1.5rem;">
+      <h2>Daily sentence analysis</h2>
+      <p>Paste an IELTS sentence — AI breaks down structure, extracts vocabulary & phonetics</p>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="dayProgress" style="width:0%"></div></div>
+      <div class="progress-label" id="dayProgressLabel">0 of 10 sentences logged today · 0 mastered</div>
+    </div>
+
+    <div class="input-area">
+      <div class="label">Paste sentence</div>
+      <textarea id="sentenceInput" placeholder="e.g. The rapid proliferation of digital technologies has fundamentally transformed the way in which individuals interact with information..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="btn primary" id="analyzeBtn" onclick="analyzeSentence()"><i class="ti ti-sparkles" aria-hidden="true"></i> Analyse ↗</button>
+        <button class="btn" onclick="clearInput()"><i class="ti ti-x" aria-hidden="true"></i> Clear</button>
+      </div>
+    </div>
+
+    <div class="analysis-output" id="analysisOutput">
+      <div class="nav-row">
+        <div style="font-size:13px;color:var(--color-text-secondary);"><span id="savedCount">0</span> saved</div>
+        <div class="nav-dots" id="navDots"></div>
+        <div id="statusBadge" class="status-badge new">New</div>
+      </div>
+
+      <div class="sentence-box">
+        <div class="label">Sentence</div>
+        <div class="sentence-text" id="sentenceDisplay"></div>
+
+        <div class="section">
+          <div class="label">Structure breakdown</div>
+          <div id="structureTags"></div>
+          <div style="font-size:13px;color:var(--color-text-secondary);margin-top:8px;line-height:1.7;" id="structureExplain"></div>
+        </div>
+
+        <div class="section">
+          <div class="label">Key vocabulary <span style="font-weight:400;color:var(--color-text-tertiary);font-size:11px;">(tap card to reveal meaning)</span></div>
+          <div class="vocab-grid" id="vocabGrid"></div>
+        </div>
+
+        <div class="section">
+          <div class="label">Translation</div>
+          <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.7;" id="translation"></div>
+        </div>
+
+        <div class="section">
+          <div class="label">My notes</div>
+          <textarea class="note-area" id="myNote" placeholder="Write synonyms, example sentences, memory tricks..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="btn" onclick="markLearning()"><i class="ti ti-bookmark" aria-hidden="true"></i> Still learning</button>
+          <button class="btn success" onclick="markDone()"><i class="ti ti-check" aria-hidden="true"></i> Mastered</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-review" class="view">
+    <div class="header" style="margin-bottom:1rem;">
+      <h2>Vocabulary review</h2>
+      <p>All words collected from analysed sentences — tap to reveal meaning</p>
+    </div>
+    <div id="allVocabGrid" class="vocab-grid" style="margin-top:0;"></div>
+    <div id="noVocabMsg" style="font-size:14px;color:var(--color-text-tertiary);padding:2rem 0;text-align:center;">No vocabulary yet — analyse a sentence first</div>
+  </div>
+
+  <div id="view-summary" class="view">
+    <div class="header" style="margin-bottom:1rem;">
+      <h2>Progress</h2>
+      <p>Today's study overview</p>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-card"><div class="num" id="sumTotal">0</div><div class="lbl">Sentences</div></div>
+      <div class="summary-card"><div class="num" id="sumDone">0</div><div class="lbl">Mastered</div></div>
+      <div class="summary-card"><div class="num" id="sumVocab">0</div><div class="lbl">Words collected</div></div>
+    </div>
+    <div class="label" style="margin-bottom:8px;">Sentence log</div>
+    <div id="sentenceList"></div>
+  </div>
+</div>
+
+<script>
+let sentences = [];
+try { sentences = JSON.parse(localStorage.getItem('ielts_sentences_v3') || '[]'); } catch(e) {}
+let currentAnalysis = null;
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+  document.getElementById('view-' + tab).classList.add('active');
+  if (tab === 'review') renderAllVocab();
+  if (tab === 'summary') renderSummary();
+}
+
+function updateProgress() {
+  const done = sentences.filter(s => s.status === 'done').length;
+  const total = sentences.length;
+  document.getElementById('dayProgress').style.width = (Math.min(total, 10) / 10 * 100) + '%';
+  document.getElementById('dayProgressLabel').textContent = `${total} of 10 sentences logged today · ${done} mastered`;
+  renderNavDots();
+}
+
+function renderNavDots() {
+  const dots = document.getElementById('navDots');
+  dots.innerHTML = '';
+  sentences.slice(-10).forEach((s, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot ' + s.status;
+    d.title = 'Sentence ' + (i + 1);
+    const idx = sentences.length - Math.min(sentences.length, 10) + i;
+    d.onclick = () => loadSentence(idx);
+    dots.appendChild(d);
+  });
+}
+
+async function analyzeSentence() {
+  const text = document.getElementById('sentenceInput').value.trim();
+  if (!text) return;
+  const btn = document.getElementById('analyzeBtn');
+  btn.innerHTML = '<i class="ti ti-loader" aria-hidden="true"></i> Analysing...';
+  btn.disabled = true;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `You are an IELTS sentence analysis assistant. The user inputs an English sentence. Return only a JSON object with no markdown formatting or code blocks:
+{
+  "structure_tags": ["Main clause","Relative clause","Adverbial clause" etc., max 5],
+  "structure_explain": "One or two sentences explaining the core grammatical structure in English",
+  "vocab": [{"word":"word","phonetic":"/IPA/","pos":"part of speech e.g. n./v./adj.","meaning":"brief Chinese definition"}, max 6 key words],
+  "translation": "Natural Chinese translation of the full sentence"
+}
+The phonetic field must be standard IPA notation wrapped in slashes, e.g. /ˌprɒlɪfəˈreɪʃn/. Return only JSON, nothing else.`,
+        messages: [{ role: 'user', content: text }]
+      })
+    });
+    const data = await res.json();
+    const raw = data.content.map(c => c.text || '').join('').replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(raw);
+    currentAnalysis = { sentence: text, ...parsed, status: 'new', note: '', id: Date.now() };
+    renderAnalysis(currentAnalysis);
+    document.getElementById('analysisOutput').classList.add('visible');
+    updateProgress();
+  } catch(e) {
+    alert('Analysis failed — please try again');
+  }
+  btn.innerHTML = '<i class="ti ti-sparkles" aria-hidden="true"></i> Analyse ↗';
+  btn.disabled = false;
+}
+
+function renderAnalysis(s) {
+  document.getElementById('sentenceDisplay').innerHTML = highlightVocab(s.sentence, s.vocab || []);
+  document.getElementById('structureTags').innerHTML = (s.structure_tags || []).map(t => `<span class="structure-tag">${t}</span>`).join('');
+  document.getElementById('structureExplain').textContent = s.structure_explain || '';
+  document.getElementById('vocabGrid').innerHTML = (s.vocab || []).map(v => `
+    <div class="vocab-card" onclick="toggleMeaning(this)">
+      <div class="word">${v.word}</div>
+      <div class="phonetic">${v.phonetic || ''}</div>
+      <div class="pos">${v.pos}</div>
+      <div class="meaning hidden">${v.meaning}</div>
+    </div>`).join('');
+  document.getElementById('translation').textContent = s.translation || '';
+  document.getElementById('myNote').value = s.note || '';
+  const badge = document.getElementById('statusBadge');
+  badge.className = 'status-badge ' + (s.status || 'new');
+  badge.textContent = s.status === 'done' ? 'Mastered' : s.status === 'learning' ? 'Learning' : 'New';
+  document.getElementById('savedCount').textContent = sentences.length;
+}
+
+function highlightVocab(text, vocab) {
+  let result = text;
+  (vocab || []).forEach(v => {
+    const re = new RegExp('\\b(' + v.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'gi');
+    result = result.replace(re, `<span class="word-highlight" title="${v.meaning}">$1</span>`);
+  });
+  return result;
+}
+
+function toggleMeaning(card) { card.querySelector('.meaning').classList.toggle('hidden'); }
+
+function saveCurrentNote() { if (currentAnalysis) currentAnalysis.note = document.getElementById('myNote').value; }
+
+function markLearning() {
+  if (!currentAnalysis) return;
+  saveCurrentNote(); currentAnalysis.status = 'learning';
+  upsertSentence(currentAnalysis); renderAnalysis(currentAnalysis); updateProgress();
+}
+
+function markDone() {
+  if (!currentAnalysis) return;
+  saveCurrentNote(); currentAnalysis.status = 'done';
+  upsertSentence(currentAnalysis); renderAnalysis(currentAnalysis); updateProgress();
+}
+
+function upsertSentence(s) {
+  const idx = sentences.findIndex(x => x.id === s.id);
+  if (idx >= 0) sentences[idx] = s; else sentences.push(s);
+  try { localStorage.setItem('ielts_sentences_v3', JSON.stringify(sentences)); } catch(e) {}
+}
+
+function loadSentence(idx) {
+  currentAnalysis = sentences[idx];
+  renderAnalysis(currentAnalysis);
+  document.getElementById('analysisOutput').classList.add('visible');
+  switchTab('analyze');
+}
+
+function clearInput() { document.getElementById('sentenceInput').value = ''; }
+
+function renderAllVocab() {
+  const grid = document.getElementById('allVocabGrid');
+  const msg = document.getElementById('noVocabMsg');
+  const all = sentences.flatMap(s => s.vocab || []);
+  if (!all.length) { grid.innerHTML = ''; msg.style.display = 'block'; return; }
+  msg.style.display = 'none';
+  grid.innerHTML = all.map(v => `
+    <div class="vocab-card" onclick="toggleMeaning(this)">
+      <div class="word">${v.word}</div>
+      <div class="phonetic">${v.phonetic || ''}</div>
+      <div class="pos">${v.pos}</div>
+      <div class="meaning hidden">${v.meaning}</div>
+    </div>`).join('');
+}
+
+function renderSummary() {
+  document.getElementById('sumTotal').textContent = sentences.length;
+  document.getElementById('sumDone').textContent = sentences.filter(s => s.status === 'done').length;
+  document.getElementById('sumVocab').textContent = sentences.reduce((a, s) => a + (s.vocab || []).length, 0);
+  const list = document.getElementById('sentenceList');
+  if (!sentences.length) { list.innerHTML = '<div style="font-size:14px;color:var(--color-text-tertiary);padding:1rem 0;">No sentences yet</div>'; return; }
+  const colors = { new: 'background:#FAEEDA;color:#633806;', learning: 'background:#EEEDFE;color:#3C3489;', done: 'background:#E1F5EE;color:#085041;' };
+  const labels = { new: 'New', learning: 'Learning', done: 'Mastered' };
+  list.innerHTML = sentences.map((s, i) => `
+    <div class="sentence-list-item" onclick="loadSentence(${i})">
+      <div class="sl-num">${i + 1}</div>
+      <div class="sl-text">${s.sentence.substring(0, 80)}${s.sentence.length > 80 ? '…' : ''}</div>
+      <span class="sl-badge" style="${colors[s.status]}">${labels[s.status]}</span>
+    </div>`).join('');
+}
+
+document.getElementById('myNote').addEventListener('blur', () => { if (currentAnalysis) { saveCurrentNote(); upsertSentence(currentAnalysis); } });
+updateProgress();
+</script>
